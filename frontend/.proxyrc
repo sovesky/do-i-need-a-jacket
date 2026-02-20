@@ -1,0 +1,6 @@
+{
+  "/doineedajacket": {
+    "target": "http://doineedajacket-backend:8081",
+    "changeOrigin": true
+  }
+}

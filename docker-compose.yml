@@ -1,0 +1,38 @@
+services:
+  # Backend service
+  doineedajacket-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: doineedajacket-backend
+    depends_on:
+      - db
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/doineedajacket
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=123
+    ports:
+      - "8081:8081"
+
+  # Frontend service
+  doineedajacket-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: doineedajacket-frontend
+    ports:
+      - "1234:1234"
+    environment:
+      - API_BASE_URL=http://doineedajacket-backend:8081
+
+  # Database service
+  db:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=doineedajacket'
+      - 'POSTGRES_PASSWORD=123'
+      - 'POSTGRES_USER=postgres'
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./backend/db-init/:/docker-entrypoint-initdb.d/

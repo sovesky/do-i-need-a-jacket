@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: doineedajacket
+  datasource:
+    url: jdbc:postgresql://localhost:5432/doineedajacket
+    username: postgres
+    password: 123
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  cloud:
+    openfeign:
+      client:
+        config:
+          getWeatherByCoordinates:
+            url: https://api.open-meteo.com/v1/forecast
+  jackson:
+    serialization:
+      indent_output: true
+  threads:
+    virtual:
+      enabled: true
+  mvc:
+    log-request-details: true
+logging:
+  level:
+    com.sovesky.doineedajacket: DEBUG
+    root: INFO
+server:
+  port: 8081
+doineedajacket:
+  geolocationPrecision: 3
+  tempThreshold: 20
