@@ -10,6 +10,7 @@
     --base-font-size: clamp(12px, calc(0.8rem + 0.25vw), 20px);
     --ld-bkgd: light-dark(var(--grey), var(--black));
     --ld-text: light-dark(var(--black), var(--white));
+    --error-text: #d32f2f;
 }
 
 * {
@@ -172,6 +173,14 @@ img {
   margin: 0 0 1.5vw;
   padding: 0;
   display: block;
+}
+
+.geolocation-error {
+  color: var(--error-text);
+  font-size: 0.85rem;
+  font-style: oblique;
+  margin-bottom: 0.5rem;
+  text-align: center;
 }
 
 .input-group label {

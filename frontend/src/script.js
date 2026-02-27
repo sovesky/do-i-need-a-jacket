@@ -1,9 +1,57 @@
 // Use relative path for API calls - will use the same host as the frontend
 const DOINEEDAJACKET_URL = "/doineedajacket";
 
+function detectLocation() {
+    if (!navigator.geolocation) {
+        showError("Geolocation is not supported by your browser");
+        return;
+    }
+
+    // Clear any previous error messages
+    console.log("Requesting geolocation...");
+    showError(""); // Clear errors on new attempt
+
+    navigator.geolocation.getCurrentPosition(
+        (position) => {
+            console.log("Geolocation successful:", position);
+            document.querySelector("#longitude-input").value = position.coords.longitude;
+            document.querySelector("#latitude-input").value = position.coords.latitude;
+            fetchFromAPI();  // Auto-submit after populating
+        },
+        (error) => {
+            console.error("Geolocation error:", error);
+            let message;
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    message = "Location access denied. Please allow location access or enter coordinates manually.";
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    message = "Location unavailable. Please enter coordinates manually.";
+                    break;
+                case error.TIMEOUT:
+                    message = "Location request timed out. Please enter coordinates manually.";
+                    break;
+                default:
+                    message = "An unknown error occurred.";
+            }
+            showError(message);
+        }
+    );
+}
+
+function showError(message) {
+    const errorElement = document.querySelector(".geolocation-error");
+    errorElement.innerText = message;
+}
+
 function init() {
     document.querySelector(".user-input-submit").addEventListener("click", function () {
     fetchFromAPI();
+    });
+
+    // Attach geolocation button
+    document.querySelector(".local-button").addEventListener("click", function () {
+        detectLocation();
     });
 }
 
